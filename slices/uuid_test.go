@@ -9,6 +9,16 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func Test_UUID_Scan_Empty(t *testing.T) {
+	empty := UUID{}
+	value, err := empty.Value()
+	require.NoError(t, err)
+
+	var scanned UUID
+	require.NoError(t, scanned.Scan(value))
+	require.Len(t, scanned, 0)
+}
+
 func Test_UUID_JSON_Unmarshal(t *testing.T) {
 	r := require.New(t)
 
