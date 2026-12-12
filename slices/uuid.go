@@ -95,6 +95,9 @@ func (s UUID) Format(sep string) string {
 
 func strToUUID(s string) []string {
 	r := strings.Trim(s, "{}")
+	if r == "" {
+		return nil
+	}
 	return strings.Split(r, ",")
 }
 
