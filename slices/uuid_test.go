@@ -19,6 +19,11 @@ func Test_UUID_Scan_Empty(t *testing.T) {
 	require.Len(t, scanned, 0)
 }
 
+func Test_UUID_Scan_RejectsMalformedArray(t *testing.T) {
+	var u UUID
+	require.Error(t, u.Scan([]byte("{},{}")))
+}
+
 func Test_UUID_JSON_Unmarshal(t *testing.T) {
 	r := require.New(t)
 
